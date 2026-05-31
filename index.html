@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sara | Data Science Intern & IT Specialist</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons (Modern & clean) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6', // Violet Accent
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            950: '#0c0a0f',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .glow-effect {
+            position: relative;
+        }
+        .glow-effect::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, #8b5cf6, #ec4899);
+            filter: blur(15px);
+            opacity: 0.15;
+            z-index: -1;
+            border-radius: inherit;
+        }
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#09070f] dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 w-full bg-white/80 dark:bg-[#09070f]/80 backdrop-blur-md z-50 border-b border-slate-200 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="text-xl font-bold tracking-tight text-brand-600 dark:text-brand-500">
+                &lt;Sara<span class="text-slate-900 dark:text-white">.Data/&gt;</span>
+            </a>
+            
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#about" data-i18n="nav-about" class="hover:text-brand-500 transition-colors">About Me</a>
+                <a href="#skills" data-i18n="nav-skills" class="hover:text-brand-500 transition-colors">Skills</a>
+                <a href="#projects" data-i18n="nav-projects" class="hover:text-brand-500 transition-colors">Projects</a>
+                <a href="#experience" data-i18n="nav-journey" class="hover:text-brand-500 transition-colors">IT Journey</a>
+                <a href="#contact" data-i18n="nav-contact" class="hover:text-brand-500 transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                <!-- Language Selector Dropdown -->
+                <div class="relative inline-block text-left">
+                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1.5 border border-slate-200 dark:border-slate-700/80">
+                        <i data-lucide="globe" class="h-4 w-4 text-slate-500 dark:text-slate-400 mr-1.5"></i>
+                        <select id="lang-select" class="bg-transparent text-xs font-semibold text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer pr-1">
+                            <option value="pt" class="bg-white dark:bg-slate-900">🇧🇷 PT</option>
+                            <option value="en" selected class="bg-white dark:bg-slate-900">🇺🇸 EN</option>
+                            <option value="es" class="bg-white dark:bg-slate-900">🇪🇸 ES</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:scale-105 transition-all">
+                    <i data-lucide="moon" id="theme-icon-dark" class="hidden h-5 w-5"></i>
+                    <i data-lucide="sun" id="theme-icon-light" class="h-5 w-5"></i>
+                </button>
+                <a href="#contact" data-i18n="btn-contact-top" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold tracking-wide text-white uppercase bg-brand-600 hover:bg-brand-700 rounded-lg transition-colors">
+                    Contact Me
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="about" class="pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Text -->
+                <div class="md:col-span-7 space-y-6 text-center md:text-left">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 bg-brand-50 dark:bg-brand-950/30 border border-brand-100 dark:border-brand-900/50 text-brand-600 dark:text-brand-400 text-xs font-semibold rounded-full uppercase tracking-wider">
+                        <span data-i18n="hero-badge">Seeking Data Science & Analytics Internships</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+                        <span data-i18n="hero-greet-start">Hi, I'm</span> <span class="text-brand-600 dark:text-brand-400">Sara</span>.
+                    </h1>
+                    <p class="text-xl sm:text-2xl font-bold text-slate-700 dark:text-slate-300" data-i18n="hero-subtitle">
+                        Bridging IT Infrastructure, Cybersecurity, and Data Science.
+                    </p>
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl" data-i18n="hero-desc">
+                        A tech specialist transitioned into Data Science. I leverage my hands-on background in full-stack web creation, hardware optimization, and cybersecurity to build highly secure, robust, and deployable Machine Learning models.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-2">
+                        <a href="#projects" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-brand-600 hover:bg-brand-700 shadow-lg shadow-brand-500/25 transition-all">
+                            <span data-i18n="hero-btn-explore">Explore My Projects</span>
+                            <i data-lucide="arrow-right" class="ml-2 h-5 w-5"></i>
+                        </a>
+                        <a href="#contact" data-i18n="hero-btn-contact" class="inline-flex items-center justify-center px-6 py-3 border border-slate-300 dark:border-slate-700 text-base font-medium rounded-lg text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                            Get in Touch
+                        </a>
+                    </div>
+
+                    <!-- Socials -->
+                    <div class="flex items-center justify-center md:justify-start space-x-6 text-slate-500 dark:text-slate-400 pt-4">
+                        <a href="https://github.com" target="_blank" class="hover:text-brand-500 transition-colors"><i data-lucide="github" class="h-6 w-6"></i></a>
+                        <a href="https://linkedin.com" target="_blank" class="hover:text-brand-500 transition-colors"><i data-lucide="linkedin" class="h-6 w-6"></i></a>
+                        <a href="mailto:sara.data@example.com" class="hover:text-brand-500 transition-colors"><i data-lucide="mail" class="h-6 w-6"></i></a>
+                    </div>
+                </div>
+
+                <!-- Interactive Stats/Profile Visual -->
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="glow-effect w-80 h-80 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800/80 p-6 flex flex-col justify-between shadow-xl">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-widest font-mono" data-i18n="stats-title">Foundational Metrics</span>
+                            <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-500"><i data-lucide="shield-check" class="h-5 w-5"></i></span>
+                        </div>
+                        
+                        <!-- Value metrics indicating dual-competency in IT and Data -->
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="text-3xl font-extrabold text-brand-600 dark:text-brand-400">15+</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono" data-i18n="stats-metric-1">IT & Web Solutions Delivered</p>
+                            </div>
+                            <hr class="border-slate-200 dark:border-slate-800">
+                            <div>
+                                <h3 class="text-3xl font-extrabold text-slate-800 dark:text-white">100%</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono" data-i18n="stats-metric-2">Secure Coding & Privacy Compliant</p>
+                            </div>
+                        </div>
+
+                        <div class="text-xs text-slate-400 dark:text-slate-500 text-center italic" data-i18n="stats-quote">
+                            "Data is raw material. Security and infrastructure are the pipelines that make it valuable."
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-slate-100 dark:bg-slate-900/40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-3xl font-bold tracking-tight sm:text-4xl" data-i18n="skills-section-title">Technical Synergy</h2>
+                <p class="text-slate-600 dark:text-slate-400" data-i18n="skills-section-subtitle">
+                    Why hire a simple modeler when you can have an intern who understands the underlying operating systems, servers, security protocols, and front-end user experience?
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                
+                <!-- Skill Category 1: Data Science -->
+                <div class="bg-white dark:bg-[#0f0b17] p-6 rounded-xl border border-slate-200 dark:border-slate-800/80 shadow-sm">
+                    <div class="p-3 bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400 rounded-lg w-fit mb-4">
+                        <i data-lucide="binary" class="h-6 w-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3 text-slate-800 dark:text-slate-200" data-i18n="skills-cat1-title">Data Science & Analytics</h3>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 mr-2 text-brand-500"></i> Python (Pandas, Numpy, Scikit-Learn)</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 mr-2 text-brand-500"></i> SQL (Queries, Joins, Data Cleaning)</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 mr-2 text-brand-500"></i> <span data-i18n="skills-cat1-3">Exploratory Data Analysis & Stats</span></li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 mr-2 text-brand-500"></i> <span data-i18n="skills-cat1-4">Basic Machine Learning Models</span></li>
+                    </ul>
+                </div>
+
+                <!-- Skill Category 2: Web & Infrastructure -->
+                <div class="bg-white dark:bg-[#0f0b17] p-6 rounded-xl border border-slate-200 dark:border-slate-800/80 shadow-sm">
+                    <div class="p-3 bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400 rounded-lg w-fit mb-4">
+                        <i data-lucide="layers" class="h-6 w-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3 text-slate-800 dark:text-slate-200" data-i18n="skills-cat2-title">Web Dev & Hardware Support</h3>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 mr-2 text-brand-500"></i> Front-End (HTML5, CSS3, JavaScript, Tailwind)</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 mr-2 text-brand-500"></i> Dashboard Tools (Streamlit, Gradio)</li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 mr-2 text-brand-500"></i> <span data-i18n="skills-cat2-3">OS Architecture & Linux Bash</span></li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 mr-2 text-brand-500"></i> <span data-i18n="skills-cat2-4">Hardware Diagnostics & Planning</span></li>
+                    </ul>
+                </div>
+
+                <!-- Skill Category 3: Security & Data Ethics -->
+                <div class="bg-white dark:bg-[#0f0b17] p-6 rounded-xl border border-slate-200 dark:border-slate-800/80 shadow-sm">
+                    <div class="p-3 bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400 rounded-lg w-fit mb-4">
+                        <i data-lucide="lock" class="h-6 w-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3 text-slate-800 dark:text-slate-200" data-i18n="skills-cat3-title">Cybersecurity & Ethics</h3>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 mr-2 text-brand-500"></i> <span data-i18n="skills-cat3-1">Vulnerability Scans & Auth</span></li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 mr-2 text-brand-500"></i> <span data-i18n="skills-cat3-2">Network Security & Traffic Analysis</span></li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 mr-2 text-brand-500"></i> <span data-i18n="skills-cat3-3">Security Standards & Hardening</span></li>
+                        <li class="flex items-center"><i data-lucide="check" class="h-4 w-4 mr-2 text-brand-500"></i> <span data-i18n="skills-cat3-4">GDPR & Privacy Compliance</span></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-3xl font-bold tracking-tight sm:text-4xl" data-i18n="projects-section-title">Featured Projects</h2>
+                <p class="text-slate-600 dark:text-slate-400" data-i18n="projects-section-subtitle">
+                    Applying data science and machine learning concepts to solve practical challenges, built upon solid IT groundwork.
+                </p>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="flex flex-wrap justify-center gap-2 mt-8 mb-12">
+                <button onclick="filterProjects('all')" class="project-tab-btn px-4 py-2 text-sm font-medium rounded-full bg-brand-600 text-white shadow" data-filter="all" data-i18n="filter-all">All Solutions</button>
+                <button onclick="filterProjects('security')" class="project-tab-btn px-4 py-2 text-sm font-medium rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" data-filter="security" data-i18n="filter-security">Security & Analytics</button>
+                <button onclick="filterProjects('web')" class="project-tab-btn px-4 py-2 text-sm font-medium rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" data-filter="web" data-i18n="filter-web">Data Apps & Web</button>
+                <button onclick="filterProjects('hardware')" class="project-tab-btn px-4 py-2 text-sm font-medium rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" data-filter="hardware" data-i18n="filter-hardware">Hardware & ML</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project Card 1: Machine Learning in Cybersecurity -->
+                <div class="project-card flex flex-col justify-between bg-white dark:bg-[#0f0b17] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300" data-category="security">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-indigo-600 to-violet-700 flex items-center justify-center p-6 text-white text-center relative">
+                            <i data-lucide="shield-alert" class="absolute top-4 left-4 h-8 w-8 opacity-20"></i>
+                            <span class="font-extrabold text-2xl tracking-wide" data-i18n="p1-card-title">Intrusion Detection System</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <span class="px-2 py-1 text-xs font-semibold uppercase bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900 text-indigo-600 dark:text-indigo-400 rounded-full">Python / Scikit-Learn</span>
+                            <h3 class="text-xl font-bold" data-i18n="p1-title">ML Network Attack Classifier</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="p1-desc">
+                                Applied classification algorithms (Random Forest & XGBoost) on network logs to instantly identify anomalies, detecting malicious traffic with extreme precision.
+                            </p>
+                            
+                            <div class="space-y-2 border-t border-slate-100 dark:border-slate-800/80 pt-4">
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider font-mono" data-i18n="synergy-label">Foundational Synergy</p>
+                                <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="p1-synergy">
+                                    Utilized understanding of TCP/IP packets and cibersecurity threat patterns to engineer highly informative features.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 border-t border-slate-100 dark:border-slate-800/80 flex justify-between items-center text-sm font-medium text-brand-600 dark:text-brand-400">
+                        <a href="https://github.com" target="_blank" class="flex items-center hover:underline">
+                            <span data-i18n="btn-codebase">Code Base</span> <i data-lucide="external-link" class="ml-1 h-4 w-4"></i>
+                        </a>
+                        <span class="text-xs text-slate-400 dark:text-slate-500">Security + ML</span>
+                    </div>
+                </div>
+
+                <!-- Project Card 2: Sales Dashboard for Small Businesses -->
+                <div class="project-card flex flex-col justify-between bg-white dark:bg-[#0f0b17] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300" data-category="web">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center p-6 text-white text-center relative">
+                            <i data-lucide="layout" class="absolute top-4 left-4 h-8 w-8 opacity-20"></i>
+                            <span class="font-extrabold text-2xl tracking-wide" data-i18n="p2-card-title">Enterprise Analytics App</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <span class="px-2 py-1 text-xs font-semibold uppercase bg-pink-50 dark:bg-pink-950/50 border border-pink-100 dark:border-pink-900 text-pink-600 dark:text-pink-400 rounded-full">Streamlit / Pandas / Web</span>
+                            <h3 class="text-xl font-bold" data-i18n="p2-title">Interactive Client Sales Tool</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="p2-desc">
+                                Built and deployed a web application for local businesses to upload sales spreadsheets and immediately visualize trends, profits, and customer segments.
+                            </p>
+                            
+                            <div class="space-y-2 border-t border-slate-100 dark:border-slate-800/80 pt-4">
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider font-mono" data-i18n="synergy-label">Foundational Synergy</p>
+                                <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="p2-synergy">
+                                    Combines custom frontend layouts with robust backend pipeline design learned during freelance web creation.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 border-t border-slate-100 dark:border-slate-800/80 flex justify-between items-center text-sm font-medium text-brand-600 dark:text-brand-400">
+                        <a href="https://github.com" target="_blank" class="flex items-center hover:underline">
+                            <span data-i18n="btn-liveapp">Live App</span> <i data-lucide="external-link" class="ml-1 h-4 w-4"></i>
+                        </a>
+                        <span class="text-xs text-slate-400 dark:text-slate-500">Web Dev + Data</span>
+                    </div>
+                </div>
+
+                <!-- Project Card 3: Predictive System Failure -->
+                <div class="project-card flex flex-col justify-between bg-white dark:bg-[#0f0b17] rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300" data-category="hardware">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center p-6 text-white text-center relative">
+                            <i data-lucide="cpu" class="absolute top-4 left-4 h-8 w-8 opacity-20"></i>
+                            <span class="font-extrabold text-2xl tracking-wide" data-i18n="p3-card-title">System Failure Predictive Analytics</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <span class="px-2 py-1 text-xs font-semibold uppercase bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-100 dark:border-emerald-900 text-emerald-600 dark:text-emerald-400 rounded-full">Python / Time-Series / Bash</span>
+                            <h3 class="text-xl font-bold" data-i18n="p3-title">Predictive Maintenance on Servers</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="p3-desc">
+                                Engineered a monitoring system that uses linear models and threshold triggers to alert when local server clusters are nearing critical resource bottleneck levels.
+                            </p>
+                            
+                            <div class="space-y-2 border-t border-slate-100 dark:border-slate-800/80 pt-4">
+                                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider font-mono" data-i18n="synergy-label">Foundational Synergy</p>
+                                <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="p3-synergy">
+                                    Rooted in extensive hands-on experience in computer hardware diagnostics, repair, and network resource limits.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 border-t border-slate-100 dark:border-slate-800/80 flex justify-between items-center text-sm font-medium text-brand-600 dark:text-brand-400">
+                        <a href="https://github.com" target="_blank" class="flex items-center hover:underline">
+                            <span data-i18n="btn-codebase">Code Base</span> <i data-lucide="external-link" class="ml-1 h-4 w-4"></i>
+                        </a>
+                        <span class="text-xs text-slate-400 dark:text-slate-500">Hardware + Data</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Experience Timeline -->
+    <section id="experience" class="py-20 bg-slate-100 dark:bg-slate-900/40">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-3xl font-bold tracking-tight sm:text-4xl" data-i18n="exp-section-title">My Technical Background</h2>
+                <p class="text-slate-600 dark:text-slate-400" data-i18n="exp-section-subtitle">
+                    A self-starting trajectory marked by hands-on IT service, cybersecurity curiosity, and project delivery.
+                </p>
+            </div>
+
+            <!-- Vertical Timeline -->
+            <div class="space-y-8 relative before:absolute before:inset-0 before:left-4 sm:before:left-1/2 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-800/80">
+                
+                <!-- Timeline Item 1 -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center">
+                    <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-brand-500 border-4 border-white dark:border-[#09070f] z-10"></div>
+                    
+                    <div class="w-full sm:w-1/2 sm:pr-8 pl-8 sm:pl-0 sm:text-right">
+                        <div class="bg-white dark:bg-[#0f0b17] p-6 rounded-xl border border-slate-200 dark:border-slate-800/80 shadow-sm inline-block w-full text-left sm:text-right">
+                            <span class="text-xs font-semibold text-brand-500 font-mono">2024 - <span data-i18n="time-present">Present</span></span>
+                            <h3 class="text-lg font-bold mt-1 text-slate-800 dark:text-slate-200" data-i18n="exp1-title">Independent Web Developer & IT Support</h3>
+                            <p class="text-sm font-medium text-slate-500 dark:text-slate-400" data-i18n="exp1-subtitle">Freelance Services for Small Businesses</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2" data-i18n="exp1-desc">
+                                Developed responsive websites using HTML, CSS, and JS. Deployed hosting, handled local servers, and structured database interactions. Provided high-quality technical support to local firms.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="hidden sm:block w-1/2"></div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center">
+                    <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-brand-500 border-4 border-white dark:border-[#09070f] z-10"></div>
+                    
+                    <div class="hidden sm:block w-1/2"></div>
+                    <div class="w-full sm:w-1/2 sm:pl-8 pl-8">
+                        <div class="bg-white dark:bg-[#0f0b17] p-6 rounded-xl border border-slate-200 dark:border-slate-800/80 shadow-sm inline-block w-full">
+                            <span class="text-xs font-semibold text-brand-500 font-mono">2023 - <span data-i18n="time-present">Present</span></span>
+                            <h3 class="text-lg font-bold mt-1 text-slate-800 dark:text-slate-200" data-i18n="exp2-title">Hardware & Cybersecurity Specialist</h3>
+                            <p class="text-sm font-medium text-slate-500 dark:text-slate-400" data-i18n="exp2-subtitle">Autonomous Technology Consultancies</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2" data-i18n="exp2-desc">
+                                Executed hardware maintenance and repairs. Hardened router systems, configured secure firewalls for clients, and advised small offices on personal/business data security measures.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center">
+                    <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-brand-500 border-4 border-white dark:border-[#09070f] z-10"></div>
+                    
+                    <div class="w-full sm:w-1/2 sm:pr-8 pl-8 sm:pl-0 sm:text-right">
+                        <div class="bg-white dark:bg-[#0f0b17] p-6 rounded-xl border border-slate-200 dark:border-slate-800/80 shadow-sm inline-block w-full text-left sm:text-right">
+                            <span class="text-xs font-semibold text-brand-500 font-mono" data-i18n="exp3-goal">Goal: 2026</span>
+                            <h3 class="text-lg font-bold mt-1 text-slate-800 dark:text-slate-200" data-i18n="exp3-title">Data Science & Analytics Intern</h3>
+                            <p class="text-sm font-medium text-slate-500 dark:text-slate-400" data-i18n="exp3-subtitle">Aiming to Deliver Secure Business Value</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2" data-i18n="exp3-desc">
+                                Eager to apply IT operations knowledge to a high-performing data science team, writing clean, reliable, and secure predictive software.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="hidden sm:block w-1/2"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action & Contact -->
+    <section id="contact" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-mono rounded-full uppercase tracking-wider">
+                <span data-i18n="contact-badge">Looking for opportunities in Brazil & Worldwide</span>
+            </div>
+            <h2 class="text-3xl font-bold tracking-tight sm:text-4xl" data-i18n="contact-title">Let's build secure data models together!</h2>
+            <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto" data-i18n="contact-desc">
+                I am currently looking for an internship in Data Science / Data Analytics. I am ready to bring my independent work ethic and versatile IT skills to your team.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto">
+                <a href="mailto:sara.data@example.com" class="flex items-center justify-center p-4 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-lg shadow-lg shadow-brand-500/20 transition-colors">
+                    <i data-lucide="mail" class="mr-2 h-5 w-5"></i>
+                    sara.data@example.com
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="flex items-center justify-center p-4 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-medium rounded-lg transition-colors">
+                    <i data-lucide="linkedin" class="mr-2 h-5 w-5"></i>
+                    <span data-i18n="btn-linkedin">Connect on LinkedIn</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-850 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-sm text-slate-500 dark:text-slate-400 space-y-4 sm:space-y-0">
+            <div>
+                &copy; <span id="current-year"></span> <span data-i18n="footer-copyright">Sara. Secure, clean data engineering.</span>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#about" data-i18n="nav-about" class="hover:underline">About</a>
+                <a href="#skills" data-i18n="nav-skills" class="hover:underline">Skills</a>
+                <a href="#projects" data-i18n="nav-projects" class="hover:underline">Projects</a>
+                <a href="#experience" data-i18n="nav-journey" class="hover:underline">Experience</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Set Year in Footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Translation Dictionary
+        const translations = {
+            en: {
+                "nav-about": "About Me",
+                "nav-skills": "Skills",
+                "nav-projects": "Projects",
+                "nav-journey": "IT Journey",
+                "nav-contact": "Contact",
+                "btn-contact-top": "Contact Me",
+                "hero-badge": "Seeking Data Science & Analytics Internships",
+                "hero-greet-start": "Hi, I'm",
+                "hero-subtitle": "Bridging IT Infrastructure, Cybersecurity, and Data Science.",
+                "hero-desc": "A tech specialist transitioned into Data Science. I leverage my hands-on background in full-stack web creation, hardware optimization, and cybersecurity to build highly secure, robust, and deployable Machine Learning models.",
+                "hero-btn-explore": "Explore My Projects",
+                "hero-btn-contact": "Get in Touch",
+                "stats-title": "Foundational Metrics",
+                "stats-metric-1": "IT & Web Solutions Delivered",
+                "stats-metric-2": "Secure Coding & Privacy Compliant",
+                "stats-quote": "\"Data is raw material. Security and infrastructure are the pipelines that make it valuable.\"",
+                "skills-section-title": "Technical Synergy",
+                "skills-section-subtitle": "Why hire a simple modeler when you can have an intern who understands the underlying operating systems, servers, security protocols, and front-end user experience?",
+                "skills-cat1-title": "Data Science & Analytics",
+                "skills-cat1-3": "Exploratory Data Analysis & Stats",
+                "skills-cat1-4": "Basic Machine Learning Models",
+                "skills-cat2-title": "Web Dev & Hardware Support",
+                "skills-cat2-3": "OS Architecture & Linux Bash",
+                "skills-cat2-4": "Hardware Diagnostics & Planning",
+                "skills-cat3-title": "Cybersecurity & Ethics",
+                "skills-cat3-1": "Vulnerability Scans & Auth",
+                "skills-cat3-2": "Network Security & Traffic Analysis",
+                "skills-cat3-3": "Security Standards & Hardening",
+                "skills-cat3-4": "GDPR & Privacy Compliance",
+                "projects-section-title": "Featured Projects",
+                "projects-section-subtitle": "Applying data science and machine learning concepts to solve practical challenges, built upon solid IT groundwork.",
+                "filter-all": "All Solutions",
+                "filter-security": "Security & Analytics",
+                "filter-web": "Data Apps & Web",
+                "filter-hardware": "Hardware & ML",
+                "p1-card-title": "Intrusion Detection System",
+                "p1-title": "ML Network Attack Classifier",
+                "p1-desc": "Applied classification algorithms (Random Forest & XGBoost) on network logs to instantly identify anomalies, detecting malicious traffic with extreme precision.",
+                "synergy-label": "Foundational Synergy",
+                "p1-synergy": "Utilized understanding of TCP/IP packets and cybersecurity threat patterns to engineer highly informative features.",
+                "p2-card-title": "Enterprise Analytics App",
+                "p2-title": "Interactive Client Sales Tool",
+                "p2-desc": "Built and deployed a web application for local businesses to upload sales spreadsheets and immediately visualize trends, profits, and customer segments.",
+                "p2-synergy": "Combines custom frontend layouts with robust backend pipeline design learned during freelance web creation.",
+                "p3-card-title": "System Failure Predictive Analytics",
+                "p3-title": "Predictive Maintenance on Servers",
+                "p3-desc": "Engineered a monitoring system that uses linear models and threshold triggers to alert when local server clusters are nearing critical resource bottleneck levels.",
+                "p3-synergy": "Rooted in extensive hands-on experience in computer hardware diagnostics, repair, and network resource limits.",
+                "btn-codebase": "Code Base",
+                "btn-liveapp": "Live App",
+                "exp-section-title": "My Technical Background",
+                "exp-section-subtitle": "A self-starting trajectory marked by hands-on IT service, cybersecurity curiosity, and project delivery.",
+                "time-present": "Present",
+                "exp1-title": "Independent Web Developer & IT Support",
+                "exp1-subtitle": "Freelance Services for Small Businesses",
+                "exp1-desc": "Developed responsive websites using HTML, CSS, and JS. Deployed hosting, handled local servers, and structured database interactions. Provided high-quality technical support to local firms.",
+                "exp2-title": "Hardware & Cybersecurity Specialist",
+                "exp2-subtitle": "Autonomous Technology Consultancies",
+                "exp2-desc": "Executed hardware maintenance and repairs. Hardened router systems, configured secure firewalls for clients, and advised small offices on personal/business data security measures.",
+                "exp3-goal": "Goal: 2026",
+                "exp3-title": "Data Science & Analytics Intern",
+                "exp3-subtitle": "Aiming to Deliver Secure Business Value",
+                "exp3-desc": "Eager to apply IT operations knowledge to a high-performing data science team, writing clean, reliable, and secure predictive software.",
+                "contact-badge": "Looking for opportunities in Brazil & Worldwide",
+                "contact-title": "Let's build secure data models together!",
+                "contact-desc": "I am currently looking for an internship in Data Science / Data Analytics. I am ready to bring my independent work ethic and versatile IT skills to your team.",
+                "btn-linkedin": "Connect on LinkedIn",
+                "footer-copyright": "Sara. Secure, clean data engineering."
+            },
+            pt: {
+                "nav-about": "Sobre Mim",
+                "nav-skills": "Habilidades",
+                "nav-projects": "Projetos",
+                "nav-journey": "Jornada TI",
+                "nav-contact": "Contato",
+                "btn-contact-top": "Fale Comigo",
+                "hero-badge": "Buscando Estágio em Ciência de Dados & Analytics",
+                "hero-greet-start": "Olá, eu sou a",
+                "hero-subtitle": "Conectando Infraestrutura de TI, Cibersegurança e Ciência de Dados.",
+                "hero-desc": "Especialista em tecnologia em transição para Ciência de Dados. Eu utilizo minha experiência prática em desenvolvimento web de ponta a ponta, otimização de hardware e cibersegurança para construir modelos de Machine Learning robustos, seguros e prontos para produção.",
+                "hero-btn-explore": "Ver Meus Projetos",
+                "hero-btn-contact": "Entre em Contato",
+                "stats-title": "Métricas de Impacto",
+                "stats-metric-1": "Soluções de TI & Web Entregues",
+                "stats-metric-2": "Código Seguro e Conformidade LGPD",
+                "stats-quote": "\"Os dados são a matéria-prima. A segurança e a infraestrutura são as tubulações que os tornam valiosos.\"",
+                "skills-section-title": "Sinergia Técnica",
+                "skills-section-subtitle": "Por que contratar um modelador comum quando você pode ter uma estagiária que compreende os sistemas operacionais, servidores, protocolos de segurança e a experiência de ponta do usuário?",
+                "skills-cat1-title": "Ciência de Dados & Analytics",
+                "skills-cat1-3": "Análise Exploratória & Estatística",
+                "skills-cat1-4": "Modelos Básicos de Machine Learning",
+                "skills-cat2-title": "Web Dev & Suporte de Hardware",
+                "skills-cat2-3": "Arquitetura de SO & Terminal Linux",
+                "skills-cat2-4": "Diagnóstico de Hardware & Planejamento",
+                "skills-cat3-title": "Cibersegurança & Ética",
+                "skills-cat3-1": "Análise de Vulnerabilidade & Autenticação",
+                "skills-cat3-2": "Segurança de Redes & Tráfego",
+                "skills-cat3-3": "Melhores Práticas & Proteção de Sistemas",
+                "skills-cat3-4": "Privacidade de Dados & LGPD",
+                "projects-section-title": "Projetos de Destaque",
+                "projects-section-subtitle": "Aplicando conceitos de ciência de dados e machine learning para resolver desafios práticos sobre uma base sólida de TI.",
+                "filter-all": "Todas as Soluções",
+                "filter-security": "Segurança & Analytics",
+                "filter-web": "Data Apps & Web",
+                "filter-hardware": "Hardware & ML",
+                "p1-card-title": "Sistema de Detecção de Intrusão",
+                "p1-title": "Classificador de Ataques de Rede (ML)",
+                "p1-desc": "Aplicação de algoritmos de classificação (Random Forest e XGBoost) em logs de rede para detecção instantânea de tráfego malicioso de forma ultraprecisa.",
+                "synergy-label": "Sinergia Tecnológica",
+                "p1-synergy": "Utilizei conceitos de pacotes TCP/IP e padrões de ameaças cibernéticas para criar features de alto valor preditivo.",
+                "p2-card-title": "App de Análise Empresarial",
+                "p2-title": "Análise Comercial Interativa",
+                "p2-desc": "Desenvolvimento de um aplicativo web para comércios locais fazerem upload de relatórios de vendas e visualizarem tendências e segmentos de clientes imediatamente.",
+                "p2-synergy": "Combina design customizado com pipelines de dados robustos estruturados durante projetos freelancer de criação de sites.",
+                "p3-card-title": "Análise Preditiva de Falhas",
+                "p3-title": "Manutenção Preditiva em Servidores",
+                "p3-desc": "Desenvolvimento de monitoramento que usa modelos lineares e alertas de limite de capacidade para prever gargalos críticos em clusters de servidores locais.",
+                "p3-synergy": "Baseado em sólida experiência prática com montagem, manutenção e diagnóstico de servidores e infraestrutura de rede.",
+                "btn-codebase": "Repositório",
+                "btn-liveapp": "Ver Online",
+                "exp-section-title": "Minha Trajetória de TI",
+                "exp-section-subtitle": "Um caminho proativo marcado por serviços autônomos de infraestrutura de TI, curiosidade em cibersegurança e entrega de projetos.",
+                "time-present": "Presente",
+                "exp1-title": "Desenvolvedora Web & Suporte de TI Autônomo",
+                "exp1-subtitle": "Projetos Freelancer para Empresas Locais",
+                "exp1-desc": "Desenvolvimento de sites responsivos com HTML, CSS e JS. Configuração de hospedagem, servidores locais e estruturação de bancos de dados simples.",
+                "exp2-title": "Especialista em Hardware & Cibersegurança",
+                "exp2-subtitle": "Consultoria Tecnológica Independente",
+                "exp2-desc": "Manutenção avançada de hardware. Configuração de roteadores seguros, firewalls corporativos e assessoria de privacidade para pequenos escritórios.",
+                "exp3-goal": "Meta: 2026",
+                "exp3-title": "Estagiária de Ciência de Dados & Analytics",
+                "exp3-subtitle": "Focada em Entregar Valor e Segurança",
+                "exp3-desc": "Pronta para somar as competências de operações de TI a uma equipe de dados, escrevendo códigos preditivos limpos, seguros e eficientes.",
+                "contact-badge": "Buscando oportunidades no Brasil e Exterior",
+                "contact-title": "Vamos construir modelos de dados seguros juntos!",
+                "contact-desc": "Atualmente busco uma oportunidade de estágio em Ciência de Dados / Analytics. Estou pronta para trazer meu perfil proativo e habilidades de TI para seu time.",
+                "btn-linkedin": "Conectar no LinkedIn",
+                "footer-copyright": "Sara. Ciência de dados segura e eficiente."
+            },
+            es: {
+                "nav-about": "Sobre Mí",
+                "nav-skills": "Habilidades",
+                "nav-projects": "Proyectos",
+                "nav-journey": "Trayectoria TI",
+                "nav-contact": "Contacto",
+                "btn-contact-top": "Contáctame",
+                "hero-badge": "Buscando Prácticas en Ciencia de Datos y Analítica",
+                "hero-greet-start": "Hola, soy",
+                "hero-subtitle": "Conectando Infraestructura de TI, Ciberseguridad y Ciencia de Datos.",
+                "hero-desc": "Especialista en tecnología en transición hacia la Ciencia de Datos. Utilizo mi experiencia práctica en desarrollo web de extremo a extremo, optimización de hardware y ciberseguridad para construir modelos de Aprendizaje Automático robustos, seguros y listos para producción.",
+                "hero-btn-explore": "Ver Mis Proyectos",
+                "hero-btn-contact": "Ponerse en Contacto",
+                "stats-title": "Métricas Clave",
+                "stats-metric-1": "Soluciones de TI y Web Entregadas",
+                "stats-metric-2": "Código Seguro y Cumplimiento de Privacidad",
+                "stats-quote": "\"Los datos son la materia prima. La seguridad y la infraestructura son las tuberías que los hacen valiosos.\"",
+                "skills-section-title": "Sinergia Técnica",
+                "skills-section-subtitle": "¿Por qué contratar a un modelador común cuando puedes tener una becaria que comprende los sistemas operativos, servidores, protocolos de seguridad y la experiencia del usuario de extremo a extremo?",
+                "skills-cat1-title": "Ciencia de Datos y Analítica",
+                "skills-cat1-3": "Análisis Exploratorio y Estadística",
+                "skills-cat1-4": "Modelos Básicos de Machine Learning",
+                "skills-cat2-title": "Desarrollo Web y Soporte de Hardware",
+                "skills-cat2-3": "Arquitectura de SO y Terminal Linux",
+                "skills-cat2-4": "Diagnóstico de Hardware y Planificación",
+                "skills-cat3-title": "Ciberseguridad y Ética",
+                "skills-cat3-1": "Escaneo de Vulnerabilidades y Autenticación",
+                "skills-cat3-2": "Seguridad de Redes y Análisis de Tráfico",
+                "skills-cat3-3": "Estándares de Seguridad y Bastionado",
+                "skills-cat3-4": "Regulaciones de Privacidad (GDPR)",
+                "projects-section-title": "Proyectos Destacados",
+                "projects-section-subtitle": "Aplicando conceptos de ciencia de datos y aprendizaje automático para resolver desafíos reales sobre una base sólida de TI.",
+                "filter-all": "Todas las Soluciones",
+                "filter-security": "Seguridad y Analítica",
+                "filter-web": "Data Apps y Web",
+                "filter-hardware": "Hardware y ML",
+                "p1-card-title": "Sistema de Detección de Intrusos",
+                "p1-title": "Clasificador de Ataques de Red (ML)",
+                "p1-desc": "Aplicación de algoritmos de clasificación (Random Forest y XGBoost) en registros de red para la detección instantánea y ultraprecisa de tráfico malicioso.",
+                "synergy-label": "Sinergia Tecnológica",
+                "p1-synergy": "Utilicé conceptos de paquetes TCP/IP y patrones de amenazas cibernéticas para diseñar variables con alto valor predictivo.",
+                "p2-card-title": "Aplicación de Analítica de Ventas",
+                "p2-title": "Herramienta Interactiva Comercial",
+                "p2-desc": "Desarrollo de una aplicación web para que comercios locales carguen sus reportes de ventas y visualicen tendencias y segmentos de clientes de inmediato.",
+                "p2-synergy": "Combina interfaces de usuario personalizadas con canales de datos robustos estructurados durante proyectos web freelance.",
+                "p3-card-title": "Análisis Predictivo de Fallos",
+                "p3-title": "Mantenimiento Predictivo en Servidores",
+                "p3-desc": "Diseño de un sistema de monitoreo que usa modelos lineales y alertas para prevenir cuellos de botella críticos en recursos de servidores locales.",
+                "p3-synergy": "Basado en una sólida trayectoria práctica en mantenimiento, ensamble y diagnóstico de servidores y redes corporativas.",
+                "btn-codebase": "Código Fuente",
+                "btn-liveapp": "Ver Online",
+                "exp-section-title": "Mi Trayectoria en TI",
+                "exp-section-subtitle": "Una trayectoria proactiva marcada por servicios autónomos de soporte de TI, curiosidad en cibersegurança y entrega de proyectos.",
+                "time-present": "Presente",
+                "exp1-title": "Desarrolladora Web y Soporte TI Autónomo",
+                "exp1-subtitle": "Proyectos Freelance para PYMEs Locales",
+                "exp1-desc": "Desarrollo de sitios web responsivos con HTML, CSS y JS. Gestión de hosting, despliegue de servidores locales y estructuración de bases de datos simples.",
+                "exp2-title": "Especialista en Hardware y Ciberseguridad",
+                "exp2-subtitle": "Consultoría Tecnológica Independiente",
+                "exp2-desc": "Mantenimiento de hardware. Configuración de enrutadores seguros, cortafuegos comerciales y asesoría de seguridad y privacidad para oficinas locales.",
+                "exp3-goal": "Meta: 2026",
+                "exp3-title": "Becaria de Ciencia de Datos y Analítica",
+                "exp3-subtitle": "Enfocada en Aportar Valor Seguro",
+                "exp3-desc": "Lista para incorporar habilidades operativas de TI a un equipo de ciencia de datos, programando software predictivo eficiente, limpio y seguro.",
+                "contact-badge": "Buscando oportunidades en Brasil y todo el Mundo",
+                "contact-title": "¡Construyamos modelos de datos seguros juntos!",
+                "contact-desc": "Actualmente busco prácticas en Ciencia de Datos o Analítica. Estoy lista para aportar mi proactividad y mis habilidades técnicas de TI a tu equipo.",
+                "btn-linkedin": "Conectar en LinkedIn",
+                "footer-copyright": "Sara. Ciencia de datos segura y eficiente."
+            }
+        };
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Language Switching Engine
+        const langSelect = document.getElementById('lang-select');
+        
+        function applyLanguage(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const translationKey = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][translationKey]) {
+                    element.textContent = translations[lang][translationKey];
+                }
+            });
+            // Persist preference
+            localStorage.setItem('preferred-language', lang);
+        }
+
+        // Event listener for language selector
+        langSelect.addEventListener('change', (e) => {
+            applyLanguage(e.target.value);
+        });
+
+        // Load saved language preference or default to PT (brazilian context) / EN (international fallback)
+        const savedLang = localStorage.getItem('preferred-language') || 'pt';
+        langSelect.value = savedLang;
+        applyLanguage(savedLang);
+
+        // Dark/Light Theme Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIconDark = document.getElementById('theme-icon-dark');
+        const themeIconLight = document.getElementById('theme-icon-light');
+
+        // Check user preferences or local storage
+        if (localStorage.getItem('theme') === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+            document.documentElement.classList.remove('dark');
+            themeIconLight.classList.add('hidden');
+            themeIconDark.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.add('dark');
+            themeIconLight.classList.remove('hidden');
+            themeIconDark.classList.add('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeIconLight.classList.add('hidden');
+                themeIconDark.classList.remove('hidden');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeIconLight.classList.remove('hidden');
+                themeIconDark.classList.add('hidden');
+            }
+        });
+
+        // Dynamic Projects Filtering Logic
+        function filterProjects(category) {
+            const currentLang = langSelect.value;
+            // Update Tab active UI
+            const buttons = document.querySelectorAll('.project-tab-btn');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.className = "project-tab-btn px-4 py-2 text-sm font-medium rounded-full bg-brand-600 text-white shadow";
+                } else {
+                    btn.className = "project-tab-btn px-4 py-2 text-sm font-medium rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors";
+                }
+            });
+
+            // Filter Projects Cards
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
